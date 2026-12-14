@@ -1,0 +1,44 @@
+name: Publish to gh-pages
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v5
+
+      - name: Build gh-pages content
+        run: |
+          mkdir -p /tmp/gh-pages-build
+          cp *.htm /tmp/gh-pages-build/
+          sed -i \
+            -e "/@WAKELOCK@/ { r $GITHUB_WORKSPACE/wakelock.js
+              d
+            }" \
+            -e "/@LINKBACK_TAG@/ { r $GITHUB_WORKSPACE/linkback.htm
+              d
+            }" \
+            -e "/<\/head\>/ { r $GITHUB_WORKSPACE/google_analytics_head_tag.html
+              d
+            }" /tmp/gh-pages-build/*.htm
+          cp *.jpg /tmp/gh-pages-build/
+          cd /tmp/gh-pages-build
+          php "$GITHUB_WORKSPACE/createRecipeJsonUtf8.php"
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: /tmp/gh-pages-build
+          publish_branch: gh-pages
+          keep_files: true
+          commit_message: "update"

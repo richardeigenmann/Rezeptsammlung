@@ -3,7 +3,7 @@
 //  This script creates the file recipesutf8.json
 //  Bash:  php createRecipeJsonUtf8.php
 
-$serverRecipeDir = "/richi/Src/Rezeptsammlung/";
+$serverRecipeDir = __DIR__ . "/";
 
 class Recipe {
     public $filename;

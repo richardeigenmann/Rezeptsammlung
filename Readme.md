@@ -9,7 +9,9 @@ https://richardeigenmann.github.io/RezeptsammlungNg/homepage
 
 ## Publish
 
-Push the RezeptsammlungNG as it embeds the recipes
+New now uses a GitHub action to publish the files on the gh-pages branch.
+
+## Publish (old, manual)
 
 For gh-pages:
 
