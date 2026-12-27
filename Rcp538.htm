@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Apfel-Curry Salat</title>
+	<link rel="stylesheet" href="rcp.css" media="screen">
+	<meta name="RCP-Kategorie" content="Salate">
+	<meta name="RCP-Kategorie" content="Vorspeisen">
+	<meta name="RCP-Zutat" content="M-Dessert Saure Milch">
+	<meta name="RCP-Zutat" content="Rahmquark">
+	<meta name="RCP-Zutat" content="Ananas">
+	<meta name="RCP-Zutat" content="Currypulver">
+	<meta name="RCP-Zutat" content="Zucker">
+	<meta name="RCP-Zutat" content="&Auml;pfel">
+	<meta name="RCP-Bewertung" content="4 Sterne">
+	<meta name="RCP-Quelle" content="Schwiegermutter">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XWT8EWS5BN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XWT8EWS5BN');
+</script>
+<body>
+	<h1>Apfel-Curry Salat</h1>
+	<img src="Rcp538.jpg" alt="Apfel-Curry Salat" width="450" height="420">
+
+	<table>
+		<tbody>
+			<tr>
+				<td colspan="2"><strong>Zutaten:</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">1 Becher 180g</td>
+				<td><strong>M-Dessert Saure Milch</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">1 Becher</td>
+				<td><strong>Rahmquark</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">1 kleine Büchse</td>
+				<td><strong>Dosenananas</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">1-5 TL</td>
+				<td><strong>Currypulver</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">1-2 EL</td>
+				<td><strong>Zucker</strong></td>
+			</tr>
+			<tr>
+				<td class="td-qty">3-4</td>
+				<td>süssliche <strong>Äpfel</strong></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<h2>Zubereitung:</h2>
+	<p>Das M-Dessert mit dem Rahmquark mischen.</p>
+	<p>Currypulver und Zucker beigeben und gut verrühren.</p>
+	<p>Ananas in Stücke schneiden und unter die Mischung heben. ACHTUNG: Nur Dosenananas verwenden;
+		da sind die Enzyme durch die Hitzepateurisierung inaktiviert. Frische Ananas würde die Milchprodukte gerinnen lassen.</p>
+	<p>Äpfel in Scheiben schneiden und unter die Mischung heben.</p>
+	<p>9-10 Stunden marinieren lassen</p>
+	<p>Z.B. mit Krevetten garnieren</p>
+
+	<h2>Quelle:</h2>
+	<p>Schwiegermutter</p>
+
+	<h2>Bewertung:</h2>
+	<p>Bewertung: Hat an Weinachten 2026 gut geschmeckt. RE</p>
+
+<p CLASS='linkback'>
+    <a href='https://richardeigenmann.github.io/RezeptsammlungNg' target='_parent'>
+    Richi's Rezeptsammlung
+    </a>
+</p>
+<label>
+    <input type="checkbox" id="wakeLockToggle" checked>
+    Wake Lock to prevent screen timeout
+</label>
+    
+<script>
+  // Function to request a wake lock
+  async function requestWakeLock() {
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        //statusText.innerHTML = 'Wake Lock is currently <strong>active</strong>.';
+
+        // Listen for wake lock being released
+        wakeLock.addEventListener('release', () => {
+        //statusText.innerHTML = 'Wake Lock is currently <strong>inactive</strong>.';
+        wakeLockToggle.checked = false; // Update checkbox state
+        });
+
+        console.log('Wake Lock activated.');
+      } catch (err) {
+        console.error(`Failed to acquire wake lock: ${err.message}`);
+      }
+    }
+
+  // Function to release the wake lock
+  function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release();
+        wakeLock = null;
+        //statusText.innerHTML = 'Wake Lock is currently <strong>inactive</strong>.';
+        console.log('Wake Lock released.');
+      }
+    }
+
+  // Initialize wake lock on page load
+  async function initializeWakeLock() {
+      if ('wakeLock' in navigator) {
+          await requestWakeLock(); // Enable wake lock by default
+      } else {
+        //statusText.innerHTML = 'Wake Lock is <strong>not supported</strong> by your browser.';
+      }
+  }
+
+    // Event listener for the checkbox
+    wakeLockToggle.addEventListener('change', () => {
+      if (wakeLockToggle.checked) {
+    requestWakeLock();
+      } else {
+    releaseWakeLock();
+      }
+    });
+
+    // Handle page visibility change
+    document.addEventListener('visibilitychange', () => {
+      if (wakeLock && document.visibilityState === 'hidden') {
+    releaseWakeLock(); // Automatically release wake lock when page is hidden
+  wakeLockToggle.checked = false; // Update checkbox state
+      }
+    });
+
+  // Enable wake lock by default when the page loads
+  window.addEventListener('load', initializeWakeLock);
+</script>
+</body>
+
+</html>
